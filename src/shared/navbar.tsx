@@ -122,7 +122,7 @@ export function Navbar() {
                   href={link.href}
                   aria-current={isActive ? "page" : undefined}
                 >
-                  <Icon data-icon="inline-start" />
+                  {/* <Icon data-icon="inline-start" /> */}
                   {link.label}
                 </Link>
               </Button>

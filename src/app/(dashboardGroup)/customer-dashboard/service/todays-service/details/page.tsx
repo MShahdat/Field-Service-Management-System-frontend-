@@ -19,24 +19,26 @@ const DetailsPage = () => {
   const backHref = `/customer-dashboard/service/todays-services`;
 
   if (isPending) {
-    return <DetailsSkeleton />
+    return (
+      <div className="px-4">
+        <DetailsSkeleton />
+      </div>
+    )
   }
 
   if (!data.success) {
     return (
-      <div className="w-11/12 mx-auto py-6">
-        <DataNotFoundCard
-          message="Service not found"
-          description="This service may have been deleted or you don't have access."
-        />
-      </div>
+      <DataNotFoundCard
+        message="Service not found"
+        description="This service may have been deleted or you don't have access."
+      />
     );
   }
 
   console.log(data?.data)
 
   return (
-    <div className="w-11/12 mx-auto py-6">
+    <div className=" mx-auto py-6 w-full px-4">
       <Breadcrumb
         backHref={backHref}
         back="Todays Services"

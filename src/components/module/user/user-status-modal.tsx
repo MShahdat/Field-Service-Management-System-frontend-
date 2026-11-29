@@ -34,44 +34,44 @@ export function UserStatusModal({ id, name, current, action }: Props) {
   const config =
     action === "ACTIVE"
       ? {
-          triggerIcon: CircleCheck,
-          dialogIcon: CircleCheck,
-          triggerLabel: "Activate",
-          title: name ? `Activate "${name}"?` : "Activate user?",
-          description:
-            current === "BLOCKED"
-              ? "This user will be unblocked and regain access. You can block or delete them again at any time."
-              : "This user will be restored to active status and regain access. You can block or delete them again at any time.",
-          confirmLabel: "Activate",
-          pendingLabel: "Activating",
-          confirmVariant: "default" as const,
-          active: true,
-        }
+        triggerIcon: CircleCheck,
+        dialogIcon: CircleCheck,
+        triggerLabel: "Activate",
+        title: name ? `Activate "${name}"?` : "Activate user?",
+        description:
+          current === "BLOCKED"
+            ? "This user will be unblocked and regain access. You can block or delete them again at any time."
+            : "This user will be restored to active status and regain access. You can block or delete them again at any time.",
+        confirmLabel: "Activate",
+        pendingLabel: "Activating",
+        confirmVariant: "default" as const,
+        active: true,
+      }
       : action === "BLOCKED"
         ? {
-            triggerIcon: Ban,
-            dialogIcon: Ban,
-            triggerLabel: "Block",
-            title: name ? `Block "${name}"?` : "Block user?",
-            description:
-              "This user will lose access immediately. Existing records linked to them will not be affected. You can activate them again at any time.",
-            confirmLabel: "Block",
-            pendingLabel: "Blocking",
-            confirmVariant: "destructive" as const,
-            active: false,
-          }
+          triggerIcon: Ban,
+          dialogIcon: Ban,
+          triggerLabel: "Block",
+          title: name ? `Block "${name}"?` : "Block user?",
+          description:
+            "This user will lose access immediately. Existing records linked to them will not be affected. You can activate them again at any time.",
+          confirmLabel: "Block",
+          pendingLabel: "Blocking",
+          confirmVariant: "destructive" as const,
+          active: false,
+        }
         : {
-            triggerIcon: Trash2,
-            dialogIcon: Trash2,
-            triggerLabel: "Delete",
-            title: name ? `Delete "${name}"?` : "Delete user?",
-            description:
-              "This user will be marked as deleted and lose access immediately. Existing records linked to them will not be affected. You can activate them again at any time.",
-            confirmLabel: "Delete",
-            pendingLabel: "Deleting",
-            confirmVariant: "destructive" as const,
-            active: false,
-          };
+          triggerIcon: Trash2,
+          dialogIcon: Trash2,
+          triggerLabel: "Delete",
+          title: name ? `Delete "${name}"?` : "Delete user?",
+          description:
+            "This user will be marked as deleted and lose access immediately. Existing records linked to them will not be affected. You can activate them again at any time.",
+          confirmLabel: "Delete",
+          pendingLabel: "Deleting",
+          confirmVariant: "destructive" as const,
+          active: false,
+        };
 
   const TriggerIcon = config.triggerIcon;
   const DialogIcon = config.dialogIcon;
@@ -105,7 +105,7 @@ export function UserStatusModal({ id, name, current, action }: Props) {
           }
           title={config.triggerLabel}
           className={cn(
-            "rounded-lg shadow-sm",
+            "rounded-lg shadow-sm w-full",
             config.active
               ? "border-emerald-500/40 text-emerald-600 hover:bg-emerald-500/10 hover:text-emerald-600 dark:text-emerald-400 dark:hover:text-emerald-400"
               : "border-red-500/40 text-red-600 hover:bg-red-500/10 hover:text-red-600 dark:text-red-400 dark:hover:text-red-400",

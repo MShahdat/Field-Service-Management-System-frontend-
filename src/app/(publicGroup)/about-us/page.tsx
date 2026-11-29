@@ -77,22 +77,22 @@ export default function AboutPage() {
 
   const analytics: PublicAnalytics = data?.data;
 
-  const avgRating = Number(analytics.totalAvgRating);
+  const avgRating = Number(analytics?.totalAvgRating);
 
   const stats = [
     {
       label: "Verified technicians",
-      value: `${analytics.totalCompletedServices ?? 0}`,
+      value: `${analytics?.totalCompletedServices ?? 0}`,
     },
-    { label: "Service categories", value: `${analytics.totalCategory ?? 0}` },
-    { label: "Cities covered", value: `${analytics.totalRegion ?? 0}` },
+    { label: "Service categories", value: `${analytics?.totalCategory ?? 0}` },
+    { label: "Cities covered", value: `${analytics?.totalRegion ?? 0}` },
     { label: "Avg. rating", value: `${avgRating.toFixed(2) ?? "0.00"}/5` },
   ];
 
   return (
     <div className="bg-background text-foreground">
       {/* Hero */}
-      <section className="mx-auto max-w-4xl px-4 sm:px-6 pt-16 sm:pt-24 pb-14 sm:pb-16 text-center">
+      <section className="mx-auto max-w-5xl px-4 sm:px-6 pt-16 sm:pt-24 pb-14 sm:pb-16 text-center">
         <Eyebrow>Our story</Eyebrow>
         <h1 className="mt-6 text-balance text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight">
           Every home,
@@ -120,7 +120,7 @@ export default function AboutPage() {
 
       {/* Stats */}
       <section className="border-y border-border bg-card">
-        <dl className="mx-auto grid max-w-4xl grid-cols-2 sm:grid-cols-4 divide-x divide-border">
+        <dl className="mx-auto grid max-w-6xl grid-cols-2 sm:grid-cols-4 divide-x divide-border">
           {stats.map((s) => (
             <div key={s.label} className="px-4 py-7 sm:py-9 text-center">
               <dd className="text-2xl sm:text-3xl font-semibold tabular-nums">
@@ -135,7 +135,7 @@ export default function AboutPage() {
       </section>
 
       {/* Mission pillars */}
-      <section className="mx-auto max-w-4xl px-4 sm:px-6 py-16 sm:py-24">
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 py-16 sm:py-24">
         <div className="mb-12 flex flex-col items-center text-center sm:mb-14">
           <Eyebrow>What we stand for</Eyebrow>
           <h2 className="mt-4 max-w-xl text-balance text-2xl sm:text-3xl font-semibold tracking-tight">
@@ -183,7 +183,7 @@ export default function AboutPage() {
       <HowWhy />
 
       {/* Who we serve */}
-      <section className="mx-auto max-w-4xl px-4 sm:px-6 py-16 sm:py-24">
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 py-16 sm:py-24">
         <div className="mb-12 flex flex-col items-center text-center sm:mb-14">
           <Eyebrow>Who we serve</Eyebrow>
           <h2 className="mt-4 max-w-xl text-balance text-2xl sm:text-3xl font-semibold tracking-tight">

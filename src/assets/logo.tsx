@@ -13,18 +13,27 @@ export const logoSvg = (
 )
 
 
+export const LogoIcon = () => {
+  return (
+    <span className="flex size-9 shrink-0 items-center justify-center group-data-[collapsible=icon]:size-8">
+      {logoSvg}
+    </span>
+  )
+}
+
 export const Logo = () => {
   return (
     <Link
       href="/"
       className="flex items-center gap-1 group-data-[collapsible=icon]:justify-center"
     >
-      <span className="flex size-9 shrink-0 items-center justify-center group-data-[collapsible=icon]:size-8">
-        {logoSvg}
-      </span>
+      <LogoIcon />
       <span className="text-lg lg:text-xl font-semibold tracking-tight group-data-[collapsible=icon]:hidden">
         FieldDesk
       </span>
     </Link>
   );
 };
+
+
+

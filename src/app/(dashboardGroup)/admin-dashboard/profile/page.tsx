@@ -59,7 +59,7 @@ const AdminProfile = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="mx-auto w-full max-w-6xl space-y-4 px-3 py-4 sm:space-y-5 sm:px-6 sm:py-6">
+      <div className="mx-auto w-full max-w-7xl space-y-4 px-3 py-4 sm:space-y-5 sm:px-6 sm:py-6">
         <div className="flex items-center justify-between px-1 text-sm">
           <Link
             href="/admin-dashboard"
@@ -74,7 +74,7 @@ const AdminProfile = () => {
         </div>
 
         <section className="overflow-hidden rounded-2xl border border-border bg-card shadow-[0_1px_2px_rgb(0_0_0/0.04)]">
-          <div className="relative h-10 overflow-hidden bg-gradient-to-r from-primary via-primary/85 to-primary/60">
+          <div className="relative h-10 overflow-hidden bg-linear-to-r from-primary via-primary/85 to-primary/60">
             <div aria-hidden className="pointer-events-none absolute inset-0">
               <div className="absolute -top-20 -right-10 size-64 rounded-full bg-white/15 blur-3xl" />
               <div className="absolute -bottom-24 left-1/4 size-56 rounded-full bg-black/15 blur-3xl" />

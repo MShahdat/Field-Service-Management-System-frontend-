@@ -1,4 +1,4 @@
-# Field Service Management System — Frontend
+# FieldDesk - Field Service Management System
 
 A production-ready **Next.js frontend** for a complete Field Service Management System. Customers request on-site services, Managers triage requests and assign Technicians by skill + region, Technicians execute work orders and upload reports, and Admins control users, master data, payments, and feedback.
 
@@ -11,6 +11,7 @@ This is the **client application** of a full-stack Field Service Management Syst
 - Public marketing site (home, about, contact, support, technician listing)
 - Auth system (credential login/register, email OTP verification, forgot/reset password, Google + Facebook OAuth via backend, manager application flow)
 - Four role-based dashboards with analytics, CRUD management, work-order execution, bKash payments, file attachments, service reports, and feedback
+- **AI-powered FieldDesk Assistant** — a floating chatbot available on every page that answers booking, work-order, payment, and feedback questions in short, FieldDesk-specific replies
 - Cookie-based session (`credentials: include`) powered by the Express + Prisma backend, with TanStack Query as the data layer and shadcn/ui + Tailwind CSS v4 for UI
 
 Anyone visiting this repo can understand the whole product: this README covers the frontend in depth and summarizes the backend so the full system is clear.
@@ -36,6 +37,13 @@ Frontend talks to the backend only through `NEXT_PUBLIC_BASE_URL_API`. There is 
 - Landing page with hero + how/why sections, navbar, footer
 - About Us, Contact, Support, public Technician listing pages
 - Global loading and 404 pages, light/dark theming
+
+**AI Assistant (all pages)**
+
+- Floating **FieldDesk Assistant** chat bubble (bottom-right), globally mounted so it works on public, auth, and dashboard pages
+- Helps users with request services, work orders, payments, and feedback by FieldDesk Assistant answer
+- Chat history is kept in `sessionStorage` (stateless backend), restored when the chat is reopened, and cleared on refresh or when the tab closes
+- Powered by the backend's Groq-based `POST /chatbot/message` endpoint through a TanStack Query mutation
 
 **Auth**
 
@@ -88,6 +96,22 @@ Frontend talks to the backend only through `NEXT_PUBLIC_BASE_URL_API`. There is 
 | `ADMIN` / `SUPER_ADMIN` | Seeded in backend | `/admin-dashboard` | Users, managers, services, categories, regions, skills, payments, feedback |
 
 Sidebar navigation is defined per role in `src/route/{admin,customer,manager,technician}/*.route.ts` and rendered by `components/dashboard/app-sidebar.tsx`.
+
+---
+
+## AI Chatbot — FieldDesk Assistant
+
+A globally mounted AI assistant (floating bubble bottom-right) is available on every page via `<AiChatbot />` in `src/app/layout.tsx:47`.
+
+- **Entry point**: `ChatBubble` floating button (bottom-right) toggles the `ChatSheet` dialog (`FieldDesk Assistant`, online status dot).
+- **Capabilities**: helps with booking, work orders, payments, and feedback. Assistant intro: *"Hi! I can help with booking, work orders, payments and feedback."*
+- **Conversation**: messages are rendered as user/assistant bubbles (`chat-message.tsx`) with avatars and timestamps; assistant replies support markdown via `ChatMarkdown` (`chat.markdown.tsx`).
+- **Persistence**: conversation is saved to `sessionStorage` under key `"Chatbot"`; restored on reopen. `Refresh` clears the conversation (`reset()` + removes storage). `Minimize`/`Close` toggle visibility.
+- **Send**: type in the input and press `Enter` or click `Send`; posts to `POST /chatbot/message` via `useCreateChatbot()` (TanStack Query mutation), assistant `reply` is appended to the thread.
+- **Disclaimer**: "Answers cover FieldDesk only. AI can make mistakes."
+- **Note**: TanStack Query mutation result is handled inline in `chat-sheet.tsx:90-107` (phase 2 wiring marked with a TODO comment).
+
+**Files**: `src/components/module/chatbot/`, `src/components/ui/chat-bubble.tsx`, `src/components/ui/chat-message.tsx`, `src/components/ui/chat.markdown.tsx`, `src/api/chatbot.api.ts`, `src/hooks/chatbot.hook.ts`, `src/types/chatbot.type.ts`.
 
 ---
 
@@ -152,7 +176,7 @@ Browser (Next.js App Router)
 Express API  <BASE_URL>/api/v1
   /auth, /service, /workorder, /payment (bKash), /manager,
   /technician, /category, /region, /skill, /user,
-  /feedback, /attachment, /service-report, /analytics
+  /feedback, /attachment, /service-report, /analytics, /chatbot
         │
         ├── PostgreSQL (Prisma)   ├── Redis   ├── Cloudinary   ├── bKash
 ```
@@ -256,6 +280,7 @@ Base client: `ofetch.create({ baseURL: NEXT_PUBLIC_BASE_URL_API, credentials: "i
 | `category / region / skills` | Public list (`GET /category/all`, `GET /region`, `GET /skill/all`) + admin CRUD |
 | `user.api.ts` | `PATCH /user/profile-image`, `GET /user/all-users`, `PATCH /user/status-update/:id` |
 | `feedback / report / attatchment` | Feedback CRUD, service-report FormData upload, attachment FormData upload (max 10) |
+| `chatbot.api.ts` | `POST /chatbot/message` → assistant `reply` (payload: `IChatPayload { messages }`) |
 | `analytics.api.ts` | `GET /analytics/admin`, `/customer`, `/manager`, `/technician` |
 
 For full request/response shapes and backend-only endpoints, see the [backend README](https://github.com/MShahdat/Field-Service-Management-System-backend-).

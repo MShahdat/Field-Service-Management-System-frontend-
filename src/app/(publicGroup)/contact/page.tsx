@@ -33,7 +33,7 @@ export default function ContactPage() {
 
   return (
     <div className="bg-background text-foreground">
-      <section className="mx-auto max-w-5xl px-4 sm:px-6 pt-16 sm:pt-24 pb-8 sm:pb-10">
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 pt-16 sm:pt-24 pb-8 sm:pb-10">
         <div className="mx-auto max-w-xl text-center">
           <Badge
             variant="outline"
@@ -52,7 +52,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-5xl gap-6 sm:gap-8 px-4 sm:px-6 pb-20 sm:pb-28 md:grid-cols-[1.25fr_1fr]">
+      <section className="mx-auto grid max-w-6xl gap-6 sm:gap-8 px-4 sm:px-6 pb-20 sm:pb-28 md:grid-cols-[1fr_1fr]">
         {/* Form */}
         <div className="rounded-2xl border border-border bg-card p-6 sm:p-9 shadow-sm dark:shadow-black/40">
           {submitted ? (
@@ -142,8 +142,8 @@ export default function ContactPage() {
                 <Textarea
                   id="message"
                   placeholder="Tell us what's going on..."
-                  rows={5}
                   required
+                  className="h-32 resize-none"
                 />
               </div>
 

@@ -1,3 +1,5 @@
+import { Logo, logoSvg } from "@/assets/logo";
+
 const GlobalLoading = () => {
   return (
     <div className="flex min-h-screen items-center justify-center">

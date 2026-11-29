@@ -11,7 +11,7 @@ const OrderDetails = () => {
 
   const backHref = '/admin-dashboard/workorder/todays-order'
   return (
-    <div className="w-11/12 mx-auto py-6">
+    <div className=" mx-auto py-6 px-4 w-full">
       <Breadcrumb
         backHref={backHref}
         back="Todays Orders"

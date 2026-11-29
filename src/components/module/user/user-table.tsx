@@ -13,6 +13,9 @@ import DataNotFoundCard from "@/shared/data-not-found";
 import type { IUser, Meta } from "@/types";
 import { badgeText, statusVarient } from "@/utils";
 import { UserStatusModal } from "./user-status-modal";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { Button } from "@/components/ui/button";
+import { MoreHorizontal } from "lucide-react";
 
 type Props = {
   users: IUser[];
@@ -61,30 +64,39 @@ const UserTable = ({ users, meta }: Props) => {
                     </Badge>
                   </TableCell>
                   <TableCell>{user.role}</TableCell>
-                  <TableCell className="flex items-center justify-end gap-2">
-                    {user.status === "ACTIVE" ? (
-                      <>
-                        <UserStatusModal
-                          id={user.id}
-                          name={user.name}
-                          current={user.status}
-                          action="BLOCKED"
-                        />
-                        <UserStatusModal
-                          id={user.id}
-                          name={user.name}
-                          current={user.status}
-                          action="DELETED"
-                        />
-                      </>
-                    ) : (
-                      <UserStatusModal
-                        id={user.id}
-                        name={user.name}
-                        current={user.status}
-                        action="ACTIVE"
-                      />
-                    )}
+                  <TableCell className="text-right">
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button variant="ghost">
+                          <MoreHorizontal />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end" className="w-32">
+                        {user.status === "ACTIVE" ? (
+                          <>
+                            <UserStatusModal
+                              id={user.id}
+                              name={user.name}
+                              current={user.status}
+                              action="BLOCKED"
+                            />
+                            <UserStatusModal
+                              id={user.id}
+                              name={user.name}
+                              current={user.status}
+                              action="DELETED"
+                            />
+                          </>
+                        ) : (
+                          <UserStatusModal
+                            id={user.id}
+                            name={user.name}
+                            current={user.status}
+                            action="ACTIVE"
+                          />
+                        )}
+                      </DropdownMenuContent>
+                    </DropdownMenu>
                   </TableCell>
                 </TableRow>
               );

@@ -1,5 +1,4 @@
 import { sort } from "@/app/(publicGroup)/region/page";
-import TechnicianFilters from "@/components/module/technician/technician-filters";
 import UserFilters from "@/components/module/user/user-filters";
 import UserLists from "@/components/module/user/user-lists";
 import Header from "@/shared/header";
@@ -11,8 +10,8 @@ import FilterBtn from "@/utils/filter.btn";
 
 const AllUserpage = () => {
   return (
-    <div className="max-w-11/12 px-4 py-4">
-      <div className="flxe flex-col space-y-6">
+    <div className="px-4 py-4">
+      <div className="w-full flxe flex-col space-y-6">
         <Header
           label="Users Manage"
           controls={

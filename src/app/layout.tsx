@@ -6,6 +6,7 @@ import Providers from "@/provider";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/provider/theme.provider";
+import { AiChatbot } from "@/components/module/chatbot";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ThemeProvider>
           <Providers>
             <TooltipProvider>{children}</TooltipProvider>
+            <AiChatbot />
             <Toaster
               position="top-right"
               richColors

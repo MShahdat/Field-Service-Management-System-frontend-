@@ -9,7 +9,7 @@ import { SortShow } from "@/shared/sort.show";
 
 const AllCategoryPage = () => {
   return (
-    <div className="max-w-11/12 px-4 py-4">
+    <div className="px-4 py-4">
       <div className="flxe flex-col space-y-4">
         <Header
           label="Category Manage"

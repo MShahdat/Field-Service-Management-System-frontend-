@@ -10,7 +10,7 @@ import FilterBtn from "@/utils/filter.btn";
 
 const MyServicesPage = () => {
   return (
-    <div className="max-w-11/12 px-4 py-4">
+    <div className="px-4 py-4">
       <div className="flxe flex-col space-y-6">
         <Header
           label="My Services"

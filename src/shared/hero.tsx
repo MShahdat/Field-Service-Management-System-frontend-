@@ -111,14 +111,14 @@ export const HeroSection = () => {
       {/* One soft glow behind the animation */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-24 top-1/2 size-[32rem] -translate-y-1/2 rounded-full opacity-60 blur-3xl"
+        className="pointer-events-none absolute -right-24 top-1/2 size-128 -translate-y-1/2 rounded-full opacity-60 blur-3xl"
         style={{
           background:
             "radial-gradient(circle, color-mix(in oklch, var(--primary) 12%, transparent), transparent 70%)",
         }}
       />
 
-      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:py-8">
+      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:py-4">
         {/* Left: content */}
         <div className="flex flex-col items-start gap-6 text-left">
           <div className="flex flex-col items-start gap-4">
@@ -130,7 +130,7 @@ export const HeroSection = () => {
               Verified professionals only
             </Badge>
 
-            <h1 className="max-w-2xl text-balance text-3xl font-bold leading-[1.12] tracking-tight sm:text-4xl xl:text-5xl">
+            <h1 className="max-w-2xl text-balance text-3xl font-bold leading-[1.12] tracking-tight sm:text-4xl xl:text-6xl">
               Find trusted home service professionals
             </h1>
 
@@ -171,7 +171,7 @@ export const HeroSection = () => {
         </div>
 
         {/* Right: animation, sized so it never exceeds the viewport height */}
-        <div className="flex items-center justify-center">
+        <div className="flex items-center justify-center bg-red-50/0">
           <ServiceFlowAnimation className="w-[min(100%,30rem,calc(100svh-9rem))]" />
         </div>
       </div>

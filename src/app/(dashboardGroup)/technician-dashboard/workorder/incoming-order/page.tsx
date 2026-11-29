@@ -7,7 +7,7 @@ import FilterBtn from "@/utils/filter.btn";
 
 const IncomingOrderPage = () => {
   return (
-    <div className="max-w-11/12 px-4 py-4">
+    <div className=" px-4 py-4">
       <div className="flex flex-col space-y-6">
         <Header
           label="Imcoming Orders"
