@@ -60,7 +60,7 @@ export function Navbar() {
     //   : []),
     { label: "Category", href: "/category", icon: NotebookPen },
     { label: "Region", href: "/region", icon: MapPinned },
-    { label: "Support", href: "/support", icon: LifeBuoy },
+    // { label: "Support", href: "/support", icon: LifeBuoy },
     { label: "About", href: "/about-us", icon: FolderKanban },
     { label: "Contact", href: "/contact", icon: Contact },
   ] as const;

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ChatBubble } from "@/components/ui/chat-bubble";
 import { ChatSheet } from "@/components/module/chatbot/chat-sheet";
+import { useGetMe } from "@/hooks";
 
 export function AiChatbot() {
   const [isOpen, setIsOpen] = useState(false);

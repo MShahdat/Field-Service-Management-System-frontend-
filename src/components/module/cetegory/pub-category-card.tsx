@@ -47,7 +47,7 @@ const PublicCategoryCard = ({ category }: Props) => {
           {category.name}
         </h3>
         {category.description && (
-          <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">
+          <p className="mt-3 min-h-12 line-clamp-2 text-sm text-muted-foreground">
             {category.description}
           </p>
         )}
@@ -73,7 +73,7 @@ const PublicCategoryCard = ({ category }: Props) => {
 
         <Link
           href={`/category/details?id=${category.id}`}
-          className="group mt-3 inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-lg border border-primary text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          className="group mt-4 inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-lg border border-primary text-sm font-medium transition-colors bg-primary text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           aria-label={`View details for ${category.name}`}
         >
           View details

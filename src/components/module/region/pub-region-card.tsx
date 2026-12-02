@@ -92,7 +92,7 @@ const AvatarStack = ({ people, total, pending }: AvatarStackProps) => {
     <div className="mt-0 flex items-center">
       <div className="flex -space-x-2">
         {visible.map((person) => (
-          <Avatar key={person.id} className="size-6 border-2 border-muted">
+          <Avatar key={person.id} className="size-8 border-2 border-muted">
             <AvatarImage src={person.profileImg ?? ""} alt={person.name} />
             <AvatarFallback className="bg-primary/10 text-[9px] font-semibold text-primary">
               {getFallbackText(person.name)}
@@ -120,9 +120,9 @@ type StatProps = {
 };
 
 const Stat = ({ icon: Icon, label, count, warn, pending, people }: StatProps) => (
-  <div className="min-w-0 flex-1 rounded-[10px] bg-muted px-3 py-1">
+  <div className="min-w-0 flex-1 rounded-[10px] bg-muted px-3 py-4">
     <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-      <Icon className="size-3.5" aria-hidden />
+      <Icon className="size-6" aria-hidden />
       <AvatarStack people={people} total={count} pending={pending} />
     </div>
   </div>
@@ -168,7 +168,7 @@ const PubRegionCard = ({ region }: Props) => {
             {region.area}
           </h3>
 
-          <p className="mt-0.5 line-clamp-2 min-h-10 text-sm leading-5 text-muted-foreground">
+          <p className="mt-2.5 line-clamp-2 min-h-10 text-sm leading-5 text-muted-foreground">
             {region.description?.trim()
               ? region.description
               : "No description has been added for this region yet."}
@@ -202,8 +202,8 @@ const PubRegionCard = ({ region }: Props) => {
           </div>
 
           {/* The whole card is already a Link, so this is a styled div, not a nested link */}
-          <div className="mt-auto pt-4">
-            <div className="rounded-[10px] bg-primary px-3 py-1 text-center text-sm font-medium text-primary-foreground transition-colors group-hover:bg-primary/90">
+          <div className="mt-auto pt-6">
+            <div className="rounded-[10px] bg-primary px-3 py-2 text-center text-sm font-medium text-primary-foreground transition-colors group-hover:bg-primary/90">
               View region details
             </div>
           </div>

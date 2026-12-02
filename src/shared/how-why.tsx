@@ -108,10 +108,10 @@ const HowWhy = () => {
               <p className="relative mt-5 text-[11px] font-medium uppercase tracking-widest text-muted-foreground">
                 Step {step.n}
               </p>
-              <h3 className="relative mt-1 text-base font-semibold">
+              <h3 className="relative mt-2 text-base font-semibold">
                 {step.title}
               </h3>
-              <p className="relative mt-2 text-sm leading-relaxed text-muted-foreground">
+              <p className="relative mt-6 text-sm leading-relaxed text-muted-foreground">
                 {step.body}
               </p>
               {i < steps.length - 1 && (
@@ -128,7 +128,7 @@ const HowWhy = () => {
       </section>
 
       {/* Values */}
-      <section className="border-y border-border bg-secondary/40 py-16 sm:py-24">
+      <section className="border-y border-border bg-secondary/20 py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mb-12 flex flex-col items-center text-center sm:mb-14">
             <Eyebrow>Why FieldDesk</Eyebrow>

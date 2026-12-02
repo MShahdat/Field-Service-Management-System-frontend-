@@ -15,7 +15,7 @@ export function ChatBubble({
       onClick={onToggle}
       aria-label={isOpen ? "Close chatbot" : "Open chatbot"}
       className={cn(
-        "fixed bottom-25 right-5 z-[100] flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg shadow-primary/40 transition-all duration-300 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2",
+        "fixed bottom-25 right-5 z-[100] flex h-12 w-12 lg:h-14 lg:w-14 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg shadow-primary/40 transition-all duration-300 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2",
         isOpen && "opacity-0 pointer-events-none -translate-y-2",
       )}
     >

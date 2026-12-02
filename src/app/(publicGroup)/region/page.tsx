@@ -19,8 +19,8 @@ export const sort = [
 
 const RegionPage = () => {
   return (
-    <div className="min-h-screen bg-linear-to-br from-primary/5 via-background to-background">
-      <section className="mx-auto max-w-7xl px-4 py-2 sm:px-6 space-y-4">
+    <div className=" bg-linear-to-br from-primary/5 via-background to-background">
+      <section className="mx-auto max-w-7xl px-4 py-2 sm:px-6 space-y-4 pb-8">
         <Header
           label="Regions"
           controls={

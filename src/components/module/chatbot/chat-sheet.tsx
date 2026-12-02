@@ -8,8 +8,9 @@ import { ChatMessage } from "@/components/ui/chat-message";
 import { MinimizeButton, RefreshButton } from "@/components/ui/chat-bubble";
 import type { IChatMessage } from "@/types/chatbot.type";
 import { LogoIcon } from "@/assets/logo";
-import { useCreateChatbot } from "@/hooks";
+import { useCreateChatbot, useGetMe } from "@/hooks";
 import { toast } from "sonner";
+import { UserRole } from "@/types";
 
 const ASSISTANT_INTRO: IChatMessage[] = [
   {
@@ -43,6 +44,7 @@ export function ChatSheet({
   const { mutate, reset } = useCreateChatbot();
   const conversationVersion = useRef(0);
   const messageEndRef = useRef<HTMLDivElement>(null);
+
 
   useEffect(() => {
     const storedMessages = sessionStorage.getItem("Chatbot");
