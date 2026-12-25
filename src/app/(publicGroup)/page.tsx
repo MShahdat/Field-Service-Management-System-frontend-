@@ -1,16 +1,20 @@
 "use client";
 
 import { HeroSection } from "@/shared/hero";
-import HowWhy from "@/shared/how-why";
 import { useGetAllTech } from "@/hooks";
-import { useGetCategories } from "@/hooks";
 import TechnicianLists from "@/components/module/technician/technician-lists";
-import PublicCategoryLists from "@/components/module/cetegory/pub-category-list";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { CardSkeleton } from "@/loading";
 import { Separator } from "@/components/ui/separator";
+import How from "@/shared/how";
+import Why from "@/shared/why";
+import Stats from "@/shared/stats";
+import CTA from "@/shared/cta";
+import WeServe from "@/shared/we.serve";
+import Mission from "@/shared/mission";
+import Vision from "@/shared/vision";
+import { TechnicianGridSkeleton } from "@/components/module/technician/technician-skeleton";
 
 const FEATURED_COUNT = "3";
 
@@ -21,26 +25,10 @@ const FeaturedTechnicians = () => {
 
   if (isPending) {
     return (
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 py-12 space-y-6">
-        <Card>
-          <CardHeader
-            className="flex flex-row items-center justify-between space-y-0 pb-2"
-          >
-            <CardTitle className="text-lg font-semibold">
-              Featured Technicians
-            </CardTitle>
-            <Link
-              href="/technician"
-              className="text-sm flex items-center gap-1 font-medium text-primary hover:underline"
-            >
-              See all technicians{" "}
-              <ArrowRight className=" size-4" />
-            </Link>
-          </CardHeader>
-        </Card>
-        <CardSkeleton length={3} />
+      <div className="max-w-7xl mx-auto px-4 py-6">
+        <TechnicianGridSkeleton />
       </div>
-    );
+    )
   }
 
   if (isError || !data?.success) {
@@ -71,84 +59,32 @@ const FeaturedTechnicians = () => {
 
         <TechnicianLists
           technicians={technicians}
-          className="grid-cols-1 lg:grid-cols-3 gap-5"
+          className="grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
         />
       </div>
     </div>
   );
 };
 
-const FeaturedCategories = () => {
-  const { data, isPending, isError } = useGetCategories({
-    limit: FEATURED_COUNT,
-  });
-
-  if (isPending) {
-    return (
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8 space-y-6">
-        <Card>
-          <CardHeader
-            className="flex flex-row items-center justify-between space-y-0 pb-2"
-          >
-            <CardTitle className="text-lg font-semibold">
-              Service Categories
-            </CardTitle>
-            <Link
-              href="/category"
-              className="text-sm flex items-center gap-1 font-medium text-primary hover:underline"
-            >
-              See all categories{" "}
-              <ArrowRight className="size-4" />
-            </Link>
-          </CardHeader>
-        </Card>
-        <CardSkeleton length={3} />
-      </div>
-    );
-  }
-
-  if (isError || !data?.success) {
-    return null;
-  }
-
-  const categories = data.data ?? [];
-
-  return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8 space-y-6">
-      <Card>
-        <CardHeader
-          className="flex flex-row items-center justify-between space-y-0 pb-2"
-        >
-          <CardTitle className="text-lg font-semibold">
-            Service Categories
-          </CardTitle>
-          <Link
-            href="/category"
-            className="text-sm flex items-center gap-1 font-medium text-primary hover:underline"
-          >
-            See all categories{" "}
-            <ArrowRight className="size-4" />
-          </Link>
-        </CardHeader>
-      </Card>
-
-      <PublicCategoryLists
-        categories={categories}
-        className="grid-cols-1 lg:grid-cols-3 gap-4"
-      />
-    </div>
-  );
-};
 
 export default function Home() {
   return (
     <div className="">
       <HeroSection />
+      <Stats />
       <Separator />
       <FeaturedTechnicians />
       <Separator />
-      {/* <FeaturedCategories /> */}
-      <HowWhy />
+      <How />
+      <Separator />
+      <Why />
+      <Separator />
+      <WeServe />
+      <Separator />
+      <Mission />
+      <Separator />
+      <Vision />
+      <CTA />
     </div>
   );
 }

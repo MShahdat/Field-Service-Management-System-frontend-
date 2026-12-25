@@ -20,6 +20,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Logo } from "@/assets/logo";
+import logo from "../../public/logo_icon.png"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -35,6 +36,7 @@ import GlobalLoading from "@/loading/loading";
 import type { ILoggedUser } from "@/types/auth.types";
 import { getDashboardUrl } from "@/utils";
 import { ModeToggle } from "./theme";
+import Image from "next/image";
 
 export function Navbar() {
   const queryClient = useQueryClient();
@@ -97,8 +99,8 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border bg-[#150804] dark:bg-[#120603] text-white">
-      <div className="mx-auto flex h-16 max-w-11/12 items-center justify-between gap-4">
+    <header className="sticky top-0 z-40 w-full bg-[#150804] dark:bg-[#120603] text-white">
+      <div className="mx-auto flex h-16 max-w-7xl px-4 items-center justify-between gap-4">
         <div>
           <Logo />
         </div>
@@ -245,12 +247,11 @@ export function Navbar() {
             </div>
           ) : (
             <Link href="/login">
-              <Button>Login</Button>
+              <Button className="rounded-none">Login</Button>
             </Link>
           )}
         </div>
       </div>
-      <div className=" h-[2px] w-full bg-primary/20" />
     </header>
   );
 }

@@ -33,7 +33,7 @@ const PubRegionLists = () => {
   return (
     <div className="space-y-4">
       <ShowCount length={regions.length} meta={meta} title="regions" />
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 px-0 sm:px-4">
         {regions.map((region: IRegion) => (
           <div key={region.id}>
             <PubRegionCard region={region} />

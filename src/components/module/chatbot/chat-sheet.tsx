@@ -7,10 +7,9 @@ import { Input } from "@/components/ui/input";
 import { ChatMessage } from "@/components/ui/chat-message";
 import { MinimizeButton, RefreshButton } from "@/components/ui/chat-bubble";
 import type { IChatMessage } from "@/types/chatbot.type";
-import { LogoIcon } from "@/assets/logo";
-import { useCreateChatbot, useGetMe } from "@/hooks";
+import { useCreateChatbot } from "@/hooks";
 import { toast } from "sonner";
-import { UserRole } from "@/types";
+import { Logo } from "@/assets/logo";
 
 const ASSISTANT_INTRO: IChatMessage[] = [
   {
@@ -115,17 +114,14 @@ export function ChatSheet({
     <section
       role="dialog"
       aria-labelledby="chatbot-title"
-      className="fixed bottom-8 right-6 z-50 flex h-[min(631px,calc(100dvh-6rem))] w-[calc(100vw-2rem)] max-w-[380px] flex-col overflow-hidden rounded-xl border border-border bg-background shadow-xl"
+      className="fixed bottom-8 right-6 z-50 flex h-[min(631px,calc(100dvh-6rem))] w-[calc(100vw-2rem)] max-w-[380px] flex-col overflow-hidden rounded-xl border border-border bg-background text-foreground shadow-xl"
     >
-      <div className="flex shrink-0 items-center justify-between gap-4 border-b border-border bg-primary p-4">
+      <div className="flex shrink-0 items-center justify-between gap-4 border-b border-border p-4 bg-primary">
         <div className="flex items-center gap-3">
-          <LogoIcon />
           <div>
-            <h2 id="chatbot-title" className="text-sm font-medium text-white">
-              FieldDesk Assistant
-            </h2>
-            <p className="text-[11px] text-white flex items-center ">
-              <span className="text-green-600"><Dot /></span>Online · Assistant
+            <Logo />
+            <p className="text-[13px] text-white flex items-center ">
+              <span className="text-green-600"><Dot /></span>Online · AI Assistant
             </p>
           </div>
         </div>

@@ -5,16 +5,17 @@ import { FaFacebookF } from "react-icons/fa6";
 import { IoLogoYoutube } from "react-icons/io";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Logo } from "@/assets/logo";
 
 const FOOTER_LINKS = {
   company: [
     { label: "About us", href: "/about-us" },
-    { label: "How it works", href: "/#how-it-works" },
-    { label: "Careers", href: "/about-us" },
+    { label: "Mission", href: "/mission" },
+    { label: "Vision", href: "/vision" },
     { label: "Support", href: "/support" },
   ],
   customers: [
-    { label: "Browse services", href: "/technician" },
+    { label: "Browse category", href: "/category" },
     { label: "Find technicians", href: "/technician" },
     { label: "Booking help", href: "/support" },
     { label: "Cancellations", href: "/support" },
@@ -40,19 +41,13 @@ const SOCIALS = [
 
 const Footer = () => {
   return (
-    <footer className="border-t border-border bg-background text-foreground">
-      <div className="mx-auto max-w-11/12 px-4 sm:px-6 py-14 sm:py-16">
+    <footer className="border-t border-white/10 bg-black text-white">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 py-14 sm:py-16">
         <div className="grid grid-cols-2 md:grid-cols-5 gap-8 sm:gap-10">
           {/* Brand */}
           <div className="col-span-2">
-            <Link
-              href="/"
-              className="flex items-center gap-2 text-lg font-bold"
-            >
-              <Wrench className="h-5 w-5 text-primary" />
-              FieldDesk
-            </Link>
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground max-w-xs">
+            <Logo />
+            <p className="mt-4 text-sm leading-relaxed text-neutral-300 max-w-xs">
               Connecting homeowners with trusted, verified service professionals
               since 2023.
             </p>
@@ -64,7 +59,7 @@ const Footer = () => {
                   aria-label={label}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-neutral-300 transition-colors hover:border-white/40 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
                   <Icon className="size-4" aria-hidden />
                 </a>
@@ -81,10 +76,10 @@ const Footer = () => {
         </div>
 
         {/* Newsletter */}
-        <div className="mt-12 pt-8 border-t border-border flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div className="mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
             <p className="text-sm font-medium">Stay updated</p>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-neutral-300">
               Tips and updates, no spam.
             </p>
           </div>
@@ -97,7 +92,7 @@ const Footer = () => {
               required
               aria-label="Email address"
               placeholder="you@email.com"
-              className="h-10 bg-card border-border text-foreground placeholder:text-muted-foreground"
+              className="h-10 bg-neutral-900 dark:bg-neutral-900 border-white/20 text-white placeholder:text-neutral-400"
             />
             <Button
               type="submit"
@@ -109,23 +104,23 @@ const Footer = () => {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-10 pt-6 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
+        <div className="mt-10 pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-neutral-300">
           <p>
             © {new Date().getFullYear()} FieldDesk, Inc. All rights reserved.
           </p>
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-            <Link href="/" className="hover:text-foreground transition-colors">
+            <Link href="/" className="hover:text-white transition-colors">
               Privacy Policy
             </Link>
-            <Link href="/" className="hover:text-foreground transition-colors">
+            <Link href="/" className="hover:text-white transition-colors">
               Terms of Service
             </Link>
-            <Link href="/" className="hover:text-foreground transition-colors">
+            <Link href="/" className="hover:text-white transition-colors">
               Sitemap
             </Link>
             <Link
               href="/contact"
-              className="hover:text-foreground transition-colors"
+              className="hover:text-white transition-colors"
             >
               Contact
             </Link>
@@ -144,7 +139,7 @@ const FooterColumn = ({
   links: { label: string; href: string }[];
 }) => (
   <div>
-    <p className="text-xs font-medium tracking-[0.2em] text-muted-foreground uppercase">
+    <p className="text-xs font-medium tracking-[0.2em] text-neutral-300 uppercase">
       {title}
     </p>
     <ul className="mt-4 space-y-3">
@@ -152,7 +147,7 @@ const FooterColumn = ({
         <li key={label}>
           <Link
             href={href}
-            className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+            className="text-sm text-neutral-300 hover:text-white transition-colors"
           >
             {label}
           </Link>

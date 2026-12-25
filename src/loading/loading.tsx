@@ -1,4 +1,3 @@
-import { LogoIcon } from "@/assets/logo";
 
 
 const GlobalLoading = () => {

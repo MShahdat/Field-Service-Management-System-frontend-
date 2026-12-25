@@ -9,7 +9,7 @@ export default function LoginPage() {
         <img
           src={"/register.jpg"}
           alt="register"
-          className="absolute inset-0 h-full w-full object-cover dark:brightness-[0.2] dark:grayscale"
+          className="absolute inset-0 h-full w-full object-fill"
         />
       </div>
       <div className="flex flex-col gap-4 px-6 py-4">

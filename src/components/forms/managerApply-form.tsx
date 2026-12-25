@@ -405,7 +405,7 @@ export function ManagerApplyForm() {
             </div>
           </FieldGroup>
         </CardContent>
-        <CardFooter className="flex-col gap-3 border-0 bg-transparent px-6 pb-5 pt-3 sm:px-8">
+        <CardFooter className="flex-col gap-3 border-0 bg-transparent px-6 pb-4 pt-3 sm:px-8">
           <Button
             disabled={isPending ? true : false}
             type="submit"
@@ -421,7 +421,7 @@ export function ManagerApplyForm() {
             )}
           </Button>
 
-          <p className="text-center text-sm text-muted-foreground">
+          <p className="-mt-2 text-center text-sm text-muted-foreground">
             Already have an account?{" "}
             <Link
               href="/login"
@@ -430,7 +430,7 @@ export function ManagerApplyForm() {
               Sign in
             </Link>
           </p>
-          <div className="flex w-full items-center justify-center gap-4 border-t pt-3 text-[11px] font-medium text-muted-foreground">
+          {/* <div className="flex w-full items-center justify-center gap-4 border-t pt-3 text-[11px] font-medium text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">
               <ShieldCheckIcon className="size-3.5" /> Secure
             </span>
@@ -442,7 +442,7 @@ export function ManagerApplyForm() {
             <span className="inline-flex items-center gap-1.5">
               <ClipboardCheckIcon className="size-3.5" /> Manual review
             </span>
-          </div>
+          </div> */}
         </CardFooter>
       </form>
     </Card>
