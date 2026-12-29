@@ -20,8 +20,6 @@ type Props = {
 };
 
 const CategoryTable = ({ categories, meta }: Props) => {
-  console.log("categories from table", categories);
-
   if (categories.length === 0) {
     return (
       <DataNotFoundCard
@@ -36,16 +34,16 @@ const CategoryTable = ({ categories, meta }: Props) => {
 
   return (
     <div className="space-y-4">
-      <div className="border rounded-lg">
-        <Table>
+      <div className="rounded-lg border">
+        <Table className="min-w-[700px] table-fixed">
           <TableHeader>
             <TableRow>
-              <TableHead className="">No</TableHead>
-              <TableHead>Name</TableHead>
-              <TableHead>Duration</TableHead>
-              <TableHead>Description</TableHead>
-              <TableHead>Active Status</TableHead>
-              <TableHead className="text-right">Action</TableHead>
+              <TableHead className="w-[50px]">No</TableHead>
+              <TableHead className="w-[100px]">Name</TableHead>
+              <TableHead className="w-[60px]">Duration</TableHead>
+              <TableHead className="w-[300px]">Description</TableHead>
+              <TableHead className="w-[110px]">Active Status</TableHead>
+              <TableHead className="w-[100px] text-right">Action</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -54,19 +52,27 @@ const CategoryTable = ({ categories, meta }: Props) => {
               return (
                 <TableRow key={category.id}>
                   <TableCell className="font-medium">{idx + startIndex}</TableCell>
-                  <TableCell>{category.name}</TableCell>
-                  <TableCell>{category.duration}</TableCell>
-                  <TableCell>{category.description}</TableCell>
+                  <TableCell className="whitespace-normal break-words">
+                    {category.name}
+                  </TableCell>
+                  <TableCell className="whitespace-normal break-words">
+                    {category.duration}
+                  </TableCell>
+                  <TableCell className="whitespace-normal break-words">
+                    {category.description}
+                  </TableCell>
                   <TableCell>
                     <Badge variant={"secondary"}>{status}</Badge>
                   </TableCell>
-                  <TableCell className="flex items-center justify-end gap-2">
-                    <StatusUpdateModal
-                      id={category.id}
-                      name={category.name}
-                      status={category.isActive}
-                    />
-                    <CategoryModal category={category} mode="edit" />
+                  <TableCell>
+                    <div className="flex items-center justify-end gap-2">
+                      <StatusUpdateModal
+                        id={category.id}
+                        name={category.name}
+                        status={category.isActive}
+                      />
+                      <CategoryModal category={category} mode="edit" />
+                    </div>
                   </TableCell>
                 </TableRow>
               );

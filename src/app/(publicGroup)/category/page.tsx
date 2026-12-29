@@ -7,7 +7,7 @@ import { sort } from "../region/page";
 
 const CategoryPage = () => {
   return (
-    <div className="bg-linear-to-br from-primary/5 via-background to-background">
+    <div className="bg-background dark:bg-background">
       <section className="mx-auto max-w-7xl px-4 py-2 sm:px-6 space-y-4 pb-8">
         <Header
           label="Category"

@@ -116,7 +116,7 @@ const toRevenuePoints = (
 
 export function AdminRevenueChart() {
 
-  const [range, setRange] = useState<RevenueRange>("week");
+  const [range, setRange] = useState<RevenueRange>("6months");
   const paymentsQuery = useGetPaymentInfo({ limit: "500", page: "1" });
 
   const payments = useMemo(
@@ -135,7 +135,7 @@ export function AdminRevenueChart() {
     [points],
   );
   const activeLabel =
-    RANGE_OPTIONS.find((o) => o.value === range)?.label ?? "Last week";
+    RANGE_OPTIONS.find((o) => o.value === range)?.label ?? "Last 6 months";
 
   return (
     <Card className="rounded-2xl shadow-[0_1px_2px_rgb(0_0_0/0.04)]">

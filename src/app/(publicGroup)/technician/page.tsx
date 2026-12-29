@@ -11,7 +11,7 @@ export const metadata = {
 
 const TechnicianPage = () => {
   return (
-    <div className="min-h-screen bg-linear-to-br from-primary/5 via-background to-background">
+    <div className="min-h-screen bg-background dark:bg-background">
       <section className="mx-auto max-w-7xl px-4 py-8">
         <Suspense fallback={<TechnicianDirectorySkeleton />}>
           <TechnicianDirectory />

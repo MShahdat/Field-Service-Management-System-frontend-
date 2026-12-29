@@ -113,7 +113,7 @@ const PubRegionCard = ({ region }: Props) => {
         </span>
 
         {/* Content panel */}
-        <div className="relative mt-[108px] flex flex-1 flex-col rounded-2xl bg-card p-4 text-card-foreground">
+        <div className="relative mt-[120px] flex flex-1 flex-col rounded-2xl bg-card p-4 text-card-foreground">
           <h3 title={region.area} className="truncate text-lg font-bold">
             {region.area}
           </h3>

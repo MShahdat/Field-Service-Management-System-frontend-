@@ -82,7 +82,7 @@ const TechnicianProfile = () => {
   const completed = tech?.isProfileCompleted;
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background ">
       <div className="mx-auto w-full max-w-7xl space-y-4 px-3 py-4 sm:space-y-5 sm:px-6 sm:py-6">
         {/* Top bar */}
         <div className="flex items-center justify-between px-1 text-sm">

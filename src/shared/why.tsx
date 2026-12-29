@@ -23,7 +23,7 @@ const values = [
 
 const Why = () => {
   return (
-    <section className="border-y border-border bg-secondary/20 py-16 sm:py-24">
+    <section className="border-y border-border bg-background py-16 sm:py-24">
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[320px_1fr] lg:gap-12">
         {/* heading and actions */}
         <div className="flex flex-col items-start">

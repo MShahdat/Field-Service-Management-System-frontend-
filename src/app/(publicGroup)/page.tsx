@@ -38,7 +38,7 @@ const FeaturedTechnicians = () => {
   const technicians = data.data ?? [];
 
   return (
-    <div className="bg-secondary/20">
+    <div className="bg-background">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-12 space-y-6">
         <Card>
           <CardHeader
@@ -69,7 +69,7 @@ const FeaturedTechnicians = () => {
 
 export default function Home() {
   return (
-    <div className="">
+    <div className="bg-background">
       <HeroSection />
       <Stats />
       <Separator />

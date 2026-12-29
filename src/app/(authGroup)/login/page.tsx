@@ -21,6 +21,17 @@ const buildDemoAccounts = (): DemoAccount[] => {
       email: process.env.TESTER_MANAGER_EMAIL,
       password: process.env.TESTER_MANAGER_PASSWORD,
     },
+    {
+      label: process.env.DEMO_CUSTOMER_NAME ?? "Demo Customer",
+      email: process.env.DEMO_CUSTOMER_EMAIL,
+      password: process.env.DEMO_CUSTOMER_PASSWORD,
+    },
+    {
+      label: process.env.DEMO_TECHNICIAN_NAME ?? "Demo Technician",
+      email: process.env.DEMO_TECHNICIAN_EMAIL,
+      password: process.env.DEMO_TECHNICIAN_PASSWORD,
+    }
+
   ];
 
   return candidates.filter((account): account is DemoAccount =>

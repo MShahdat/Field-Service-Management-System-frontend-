@@ -15,25 +15,24 @@ import { StatusUpdateModal } from "./status-update";
 
 type Props = {
   regions: IRegion[];
-  meta?: Meta
+  meta?: Meta;
 };
 
 const RegionTable = ({ regions, meta }: Props) => {
-  // console.log("regions ", regions);
-  const startIndex = ((meta?.page ?? 1) - 1) * ((meta?.limit ?? regions.length) || 1) + 1
-
+  const startIndex =
+    ((meta?.page ?? 1) - 1) * ((meta?.limit ?? regions.length) || 1) + 1;
 
   return (
     <div className="space-y-4">
-      <div className="border rounded-lg">
-        <Table>
+      <div className="rounded-lg border">
+        <Table className="min-w-[640px] table-fixed">
           <TableHeader>
             <TableRow>
-              <TableHead className="">No</TableHead>
-              <TableHead>Area Name</TableHead>
-              <TableHead>Description</TableHead>
-              <TableHead>Active Status</TableHead>
-              <TableHead className="text-right">Action</TableHead>
+              <TableHead className="w-[56px]">No</TableHead>
+              <TableHead className="w-[140px]">Area Name</TableHead>
+              <TableHead className="w-[190px]">Description</TableHead>
+              <TableHead className="w-[110px]">Active Status</TableHead>
+              <TableHead className="w-[100px] text-right">Action</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -41,19 +40,27 @@ const RegionTable = ({ regions, meta }: Props) => {
               const status = region.isActive ? "True" : "False";
               return (
                 <TableRow key={region.id}>
-                  <TableCell className="font-medium">{idx + startIndex}</TableCell>
-                  <TableCell>{region.area}</TableCell>
-                  <TableCell>{region.description}</TableCell>
-                  <TableCell>
-                    <Badge variant={"secondary"}>{status}</Badge>
+                  <TableCell className="font-medium">
+                    {idx + startIndex}
                   </TableCell>
-                  <TableCell className="flex items-center justify-end gap-2">
-                    <StatusUpdateModal
-                      id={region.id}
-                      area={region.area}
-                      status={region.isActive}
-                    />
-                    <RegionModal region={region} mode="edit" />
+                  <TableCell className="whitespace-normal break-words">
+                    {region.area}
+                  </TableCell>
+                  <TableCell className="whitespace-normal break-words">
+                    {region.description}
+                  </TableCell>
+                  <TableCell>
+                    <Badge variant="secondary">{status}</Badge>
+                  </TableCell>
+                  <TableCell>
+                    <div className="flex items-center justify-end gap-2">
+                      <StatusUpdateModal
+                        id={region.id}
+                        area={region.area}
+                        status={region.isActive}
+                      />
+                      <RegionModal region={region} mode="edit" />
+                    </div>
                   </TableCell>
                 </TableRow>
               );
